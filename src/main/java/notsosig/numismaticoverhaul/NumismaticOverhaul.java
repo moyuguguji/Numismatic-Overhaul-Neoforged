@@ -14,7 +14,6 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
@@ -30,6 +29,7 @@ import notsosig.numismaticoverhaul.init.*;
 import notsosig.numismaticoverhaul.loot_stuff.AddItemModifier;
 import notsosig.numismaticoverhaul.loot_stuff.MoneyBagLootModifier;
 import notsosig.numismaticoverhaul.network.NetworkHandler;
+import notsosig.numismaticoverhaul.villagers.data.NumismaticVillagerTradesRegistry;
 import notsosig.numismaticoverhaul.villagers.json.VillagerTradesHandler;
 
 @Mod(NumismaticOverhaul.MODID)
@@ -55,24 +55,19 @@ public class NumismaticOverhaul {
         LOOT_MODIFIER_SERIALIZERS.register(modEventBus);
         ItemInit.ITEMS.register(modEventBus);
         EntityInit.ENTITIES.register(modEventBus);
-        BlockInit.BLOCKS.register(modEventBus);
-        BlockInit.BLOCK_ENTITIES.register(modEventBus);
         CreativeTabInit.TABS.register(modEventBus);
         CurrencyHolderAttacher.register(modEventBus);
-        MenuInit.MENU_TYPES.register(modEventBus);
         ModDataComponents.register(modEventBus);
-        SoundInit.SOUNDS.register(modEventBus);
         modEventBus.addListener(NetworkHandler::register);
         modEventBus.addListener(EntityInit::attribs);
+        modEventBus.addListener(NumismaticVillagerTradesRegistry::onLoadComplete);
 
         if (FMLEnvironment.dist == Dist.CLIENT) {
             modEventBus.addListener(NumismaticOverhaulClient::onClientSetup);
-            modEventBus.addListener(NumismaticOverhaulClient::registerScreens);
-            modEventBus.addListener(NumismaticOverhaulClient::registerBlockEntity);
             modEventBus.addListener(ClientModEvents::onTooltip);
-            modEventBus.addListener(ClientModEvents::onRegisterReloadListeners);
         }
 
+        NumismaticVillagerTradesRegistry.captureVanillaWanderingTrades();
         VillagerTradesHandler.registerDefaultAdapters();
     }
 

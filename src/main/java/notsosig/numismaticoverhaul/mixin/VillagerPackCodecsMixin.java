@@ -35,7 +35,7 @@ import notsosig.numismaticoverhaul.currency.CurrencyHelper;
 @Mixin(value = VillagerPackCodecs.class, remap = false)
 public class VillagerPackCodecsMixin {
 
-    @Inject(method = "parseTrade", at = @At("HEAD"), cancellable = true, remap = false)
+    @Inject(method = {"parseTrade", "parseLegacyTrade"}, at = @At("HEAD"), cancellable = true, remap = false, require = 0)
     private static void numismatic$injectCoinTrade(JsonObject trade, CallbackInfoReturnable<VillagerTrades.ItemListing> cir) {
         boolean hasCoinPrice = trade.has("numismatic_price");
         boolean hasCoinReward = trade.has("numismatic_reward");

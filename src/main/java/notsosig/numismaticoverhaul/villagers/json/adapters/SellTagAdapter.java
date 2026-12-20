@@ -4,13 +4,14 @@ import com.google.gson.JsonObject;
 import notsosig.numismaticoverhaul.NumismaticOverhaul;
 import notsosig.numismaticoverhaul.currency.Currency;
 import notsosig.numismaticoverhaul.currency.CurrencyHelper;
-import io.wispforest.owo.ops.TextOps;
 import notsosig.numismaticoverhaul.villagers.exceptions.DeserializationException;
 import notsosig.numismaticoverhaul.villagers.json.TradeJsonAdapter;
 import notsosig.numismaticoverhaul.villagers.json.VillagerJsonHelper;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.GsonHelper;
@@ -67,8 +68,10 @@ public class SellTagAdapter extends TradeJsonAdapter {
 
                 final var player = entity.level().getNearestPlayer(entity, 15);
                 if (player != null) {
-                    player.displayClientMessage(TextOps.withColor("numismatic §> there has been a problem generating trades, check the log for details",
-                            Currency.GOLD.getNameColor(), TextOps.color(ChatFormatting.GRAY)), false);
+                    player.displayClientMessage(Component.literal("numismatic ")
+                            .setStyle(Style.EMPTY.withColor(Currency.GOLD.getNameColor()))
+                            .append(Component.literal("> there has been a problem generating trades, check the log for details")
+                                    .withStyle(ChatFormatting.GRAY)), false);
                 }
 
                 return null;

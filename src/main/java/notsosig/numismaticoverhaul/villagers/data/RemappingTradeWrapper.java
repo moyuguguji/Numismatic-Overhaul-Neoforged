@@ -21,6 +21,7 @@ public class RemappingTradeWrapper implements VillagerTrades.ItemListing {
     }
 
     public static RemappingTradeWrapper wrap(VillagerTrades.ItemListing delegate) {
+        if (delegate instanceof RemappingTradeWrapper existing) return existing;
         return new RemappingTradeWrapper(delegate);
     }
 

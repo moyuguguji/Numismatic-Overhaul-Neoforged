@@ -27,6 +27,7 @@ import java.util.function.Supplier;
 public class MoneyBagItem extends Item implements CurrencyItem {
 
     public static final Supplier<DataComponentType<MoneyBagValues>> COMBINED_VALUES_COMPONENT = ModDataComponents.MONEY_BAG_COMBINED_VALUES;
+    public static final Supplier<DataComponentType<Boolean>> COMBINED_COMPONENT = ModDataComponents.MONEY_BAG_COMBINED;
 
     public MoneyBagItem() {
         super(new Properties().stacksTo(1));
@@ -36,19 +37,26 @@ public class MoneyBagItem extends Item implements CurrencyItem {
     public ItemStack getDefaultInstance() {
         var defaultStack = super.getDefaultInstance();
         defaultStack.set(COMBINED_VALUES_COMPONENT.get(), new MoneyBagValues(0, 0, 0));
+        defaultStack.set(COMBINED_COMPONENT.get(), true);
         return defaultStack;
     }
 
     public static ItemStack create(long value) {
         var stack = new ItemStack(ItemInit.MONEY_BAG.get());
         stack.set(COMBINED_VALUES_COMPONENT.get(), MoneyBagValues.of(CurrencyResolver.splitValues(value)));
+        stack.set(COMBINED_COMPONENT.get(), false);
         return stack;
     }
 
     public static ItemStack createCombined(long[] values) {
         var stack = new ItemStack(ItemInit.MONEY_BAG.get());
         stack.set(COMBINED_VALUES_COMPONENT.get(), MoneyBagValues.of(values));
+        stack.set(COMBINED_COMPONENT.get(), true);
         return stack;
+    }
+
+    public static boolean isCombined(ItemStack stack) {
+        return stack.is(ItemInit.MONEY_BAG.get()) && Boolean.TRUE.equals(stack.get(COMBINED_COMPONENT.get()));
     }
 
     public long getValue(ItemStack stack) {
@@ -71,6 +79,7 @@ public class MoneyBagItem extends Item implements CurrencyItem {
 
     public void setCombinedValue(ItemStack stack, long[] values) {
         stack.set(COMBINED_VALUES_COMPONENT.get(), MoneyBagValues.of(values));
+        stack.set(COMBINED_COMPONENT.get(), true);
     }
 
     @Override
@@ -97,6 +106,7 @@ public class MoneyBagItem extends Item implements CurrencyItem {
             } else {
                 setCombinedValue(clickedStack, values);
             }
+            return true;
         } else if (clickType == ClickAction.PRIMARY) {
             if (!(otherStack.getItem() instanceof CurrencyItem currencyItem)) return false;
 
@@ -107,9 +117,10 @@ public class MoneyBagItem extends Item implements CurrencyItem {
 
             slot.set(MoneyBagItem.createCombined(clickedValues));
             cursorStackReference.set(ItemStack.EMPTY);
+            return true;
         }
 
-        return true;
+        return false;
     }
 
     @Override
@@ -120,14 +131,19 @@ public class MoneyBagItem extends Item implements CurrencyItem {
 
     @Override
     public void inventoryTick(ItemStack stack, Level world, Entity entity, int slot, boolean selected) {
+        if (world.isClientSide) return;
+        if (isCombined(stack)) return;
+
         MoneyBagValues mvals = stack.get(COMBINED_VALUES_COMPONENT.get());
         if (mvals == null) return;
         if (!(entity instanceof Player player)) return;
 
+        if (slot < 0 || slot >= player.getInventory().getContainerSize() || player.getInventory().getItem(slot) != stack) return;
+
         long value = CurrencyResolver.combineValues(mvals.toArray());
+        player.getInventory().setItem(slot, ItemStack.EMPTY);
         if (value == 0) return;
 
-        player.getInventory().removeItem(stack);
         for (ItemStack toOffer : CurrencyConverter.getAsValidStacks(value)) {
             player.getInventory().placeItemBackInInventory(toOffer);
         }
@@ -135,7 +151,9 @@ public class MoneyBagItem extends Item implements CurrencyItem {
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level world, Player user, InteractionHand hand) {
-        CurrencyHolderAttacher.getCurrencyHolder(user).modify(getValue(user.getItemInHand(hand)), user);
+        if (!world.isClientSide) {
+            CurrencyHolderAttacher.getCurrencyHolder(user).modify(getValue(user.getItemInHand(hand)), user);
+        }
         user.setItemInHand(hand, ItemStack.EMPTY);
         return InteractionResultHolder.success(ItemStack.EMPTY);
     }

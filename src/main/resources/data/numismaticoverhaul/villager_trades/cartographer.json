@@ -35,7 +35,7 @@
       {
         "type": "numismaticoverhaul:sell_map",
         "price": 3000,
-        "structure": "monument",
+        "structure": "#minecraft:on_ocean_explorer_maps",
         "max_uses": 2,
         "villager_experience": 15
       }
@@ -52,7 +52,7 @@
       {
         "type": "numismaticoverhaul:sell_map",
         "price": 10000,
-        "structure": "mansion",
+        "structure": "#minecraft:on_woodland_explorer_maps",
         "max_uses": 2,
         "villager_experience": 15
       },

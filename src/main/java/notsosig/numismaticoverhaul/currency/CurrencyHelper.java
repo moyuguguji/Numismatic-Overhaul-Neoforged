@@ -77,6 +77,6 @@ public class CurrencyHelper {
     }
 
     private static boolean isCombined(ItemStack stack) {
-        return stack.is(ItemInit.MONEY_BAG.get()) && stack.has(MoneyBagItem.COMBINED_VALUES_COMPONENT.get());
+        return MoneyBagItem.isCombined(stack);
     }
 }

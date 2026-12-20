@@ -24,6 +24,10 @@ public class ModDataComponents {
             DATA_COMPONENT_TYPES.registerComponentType("money_bag_combined_values",
                     b -> b.persistent(MoneyBagValues.CODEC).networkSynchronized(MoneyBagValues.STREAM_CODEC));
 
+    public static final Supplier<DataComponentType<Boolean>> MONEY_BAG_COMBINED =
+            DATA_COMPONENT_TYPES.registerComponentType("money_bag_combined",
+                    b -> b.persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));
+
     public static void register(IEventBus bus) {
         DATA_COMPONENT_TYPES.register(bus);
     }

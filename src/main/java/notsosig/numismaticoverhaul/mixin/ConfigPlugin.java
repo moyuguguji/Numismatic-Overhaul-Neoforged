@@ -16,6 +16,8 @@ public class ConfigPlugin implements IMixinConfigPlugin {
     private static final Supplier<Boolean> TRUE = () -> true;
 
     private static final Map<String, Supplier<Boolean>> CONDITIONS = ImmutableMap.of(
+            "notsosig.numismaticoverhaul.mixin.VillagerPackCodecsMixin", () -> LoadingModList.get().getModFileById("villagerapi") != null,
+            "notsosig.numismaticoverhaul.mixin.VillagerTradingPlusTradeOfferManagerMixin", () -> LoadingModList.get().getModFileById("villagertradingplus") != null,
             "notsosig.numismaticoverhaul.mixin.NUSlotMixin", () -> LoadingModList.get().getModFileById("biggerstacks") == null,
             "notsosig.numismaticoverhaul.mixin.ninetynine.ContainersMixin", () -> LoadingModList.get().getModFileById("biggerstacks") == null,
             "notsosig.numismaticoverhaul.mixin.ninetynine.ItemStackHandlerMixin", () -> LoadingModList.get().getModFileById("biggerstacks") == null,

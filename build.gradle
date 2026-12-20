@@ -24,14 +24,6 @@ repositories {
         content { includeGroup 'me.shedaniel.cloth' }
     }
     maven {
-        name = 'Wispforest Maven'
-        url = 'https://maven.wispforest.io/'
-        content {
-            includeGroup 'io.wispforest'
-            includeGroup 'io.wispforest.endec'
-        }
-    }
-    maven {
         name = 'Modrinth Maven'
         url = 'https://api.modrinth.com/maven/'
         content { includeGroup 'maven.modrinth' }
@@ -93,8 +85,6 @@ configurations {
 dependencies {
     // cloth-config v15 (shedaniel) — config screen API
     compileOnly 'me.shedaniel.cloth:cloth-config-neoforge:15.0.140'
-    // owo-lib (wispforest) — UI framework used by shop/piggy-bank screens
-    compileOnly 'maven.modrinth:owo-lib:0.12.15.5-beta.1+1.21'
     // VillagerAPI (frikinjay) — villager pack codec mixins
     compileOnly 'maven.modrinth:villagerapi:1.26.1.3'
 }

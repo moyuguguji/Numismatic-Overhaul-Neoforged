@@ -73,6 +73,10 @@ public abstract class InventoryScreenMixin extends EffectRenderingInventoryScree
     @Override
     protected void renderTooltip(GuiGraphics matrices, int x, int y) {
         if (numismatic$purse != null && numismatic$purse.isMouseOver(x, y)) return;
+        if (numismatic$button != null && numismatic$button.isHovered()) {
+            numismatic$button.renderPurseTooltip(matrices);
+            return;
+        }
         super.renderTooltip(matrices, x, y);
     }
 }

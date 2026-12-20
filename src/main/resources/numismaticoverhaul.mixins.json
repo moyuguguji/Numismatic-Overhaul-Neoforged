@@ -17,6 +17,7 @@
     "TradeOfferMixin",
     "VillagerEntityMixin",
     "VillagerPackCodecsMixin",
+    "VillagerTradingPlusTradeOfferManagerMixin",
     "ninetynine.BundleItemMixin",
     "ninetynine.ContainersMixin",
     "ninetynine.ItemEntityMixin",

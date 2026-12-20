@@ -54,7 +54,7 @@ public class CurrencyConverter {
         for (ItemStack stack : input) {
             if (stack == null || stack.isEmpty()) continue;
             int itemMax = stack.getMaxStackSize();
-            int max = itemMax > 0 ? Math.min(itemMax, 64) : 64;
+            int max = itemMax > 0 ? itemMax : 64;
             if (stack.getCount() <= max) {
                 output.add(stack);
             } else {

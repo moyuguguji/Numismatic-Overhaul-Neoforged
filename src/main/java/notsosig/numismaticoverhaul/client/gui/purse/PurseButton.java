@@ -41,11 +41,13 @@ public class PurseButton extends Button {
     public void renderWidget(GuiGraphics pGuiGraphics, int pMouseX, int pMouseY, float pPartialTick) {
         int v = this.isHovered() ? V_HOVERED : V_NORMAL;
         pGuiGraphics.blit(PurseWidget.TEXTURE, this.getX(), this.getY(), U, v, this.width, this.height);
-        if (this.isHovered())
-            CurrencyTooltipRenderer.renderTooltip(
-                    currencyStorage.getValue(),
-                    pGuiGraphics, parent,
-                    TOOLTIP_TITLE,
-                    this.getX() + 14, this.getY() + 5);
+    }
+
+    public void renderPurseTooltip(GuiGraphics pGuiGraphics) {
+        CurrencyTooltipRenderer.renderTooltip(
+                currencyStorage.getValue(),
+                pGuiGraphics, parent,
+                TOOLTIP_TITLE,
+                this.getX() + 14, this.getY() + 5);
     }
 }
